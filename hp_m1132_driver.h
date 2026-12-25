@@ -1,9 +1,17 @@
-#include <iostream>
+#pragma once
+
+#include <cstdint>
 #include <libusb-1.0/libusb.h>
+#include <string>
 
-const uint16_t HP_VID  = 0x03f0; // ID компании HP
-const uint16_t HP_PID = 0x042a; // ID модели M1132
+struct PrinterEndpoint {
+    uint16_t vid = 0;
+    uint16_t pid = 0;
+    uint8_t interface_number = 0;
+    uint8_t alternate_setting = 0;
+    uint8_t bulk_out = 0;
+    uint8_t bulk_in = 0;
+    std::string serial;
+};
 
-void print (libusb_interface_descriptor desc, libusb_interface_descriptor endpoint, libusb_device_handle *handle) {
-    
-}
+bool print(const std::string &file, const std::string &queue, const PrinterEndpoint &endpoint);
